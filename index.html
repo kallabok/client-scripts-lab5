@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <!-- пустая иконка: браузер не запрашивает favicon.ico, и в консоли нет ошибки 404 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Каталог товаров</h1>
+    <p>Практическая работа № 5. Поиск, фильтр и сортировка на ES-модулях</p>
+  </header>
+
+  <main class="page">
+    <!-- Поиск, выбор категории и сортировка по цене: всё работает одновременно -->
+    <section class="controls" aria-label="Поиск, фильтр и сортировка">
+      <div class="field field-search">
+        <label for="search">Поиск по названию</label>
+        <input type="search" id="search" placeholder="Например, наушники" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="category">Категория</label>
+        <!-- варианты добавляет app.js из списка категорий каталога -->
+        <select id="category"></select>
+      </div>
+
+      <div class="field">
+        <label for="sort">Сортировка по цене</label>
+        <select id="sort">
+          <option value="default">Без сортировки</option>
+          <option value="price-asc">По возрастанию</option>
+          <option value="price-desc">По убыванию</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="result-info" id="result-info" aria-live="polite"></p>
+    <p class="empty-message" id="empty-message" hidden>Товары не найдены</p>
+    <ul class="product-list" id="product-list"></ul>
+  </main>
+
+  <!-- главный файл подключается как ES-модуль, он сам импортирует data.js и ui.js -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
